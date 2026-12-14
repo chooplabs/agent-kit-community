@@ -12,7 +12,7 @@ Inspect the target repository (and sibling repositories if the user works across
 2. **Existing instructions:** Look for `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, `.gemini/settings.json` (context filenames), `.cursorrules`, `.cursor/rules/`, `.github/copilot-instructions.md` and `CONTRIBUTING.md`.
 3. **Existing skills and commands:** Look for `.agents/skills/`, `.claude/skills/`, `.claude/commands/` and any symlinks. Record skill names so you never introduce collisions.
 4. **Existing memory or search tools:** Check whether the user already uses GBrain, an Obsidian vault, local search scripts or an MCP memory server.
-5. **Existing docs and checks:** Find test commands, CI workflows, decision records (`docs/DECISIONS.md`, ADRs) and deployment triggers.
+5. **Existing docs, operational rules and risks:** Find test/build commands, CI workflows, decision records (`docs/DECISIONS.md`, ADRs), operational rules scattered across existing Markdown docs or code comments, deployment triggers (for example auto-deploy on `main`), and risky surfaces (payments/billing, database migrations, auth, tracking or outbound emails) so the adopted project map and approval gates reflect the real repo instead of generic templates.
 
 Report a short inventory back to the user before making any edits.
 
@@ -31,7 +31,7 @@ Wait for the user to approve the proposed list and target paths.
 
 Before writing any file:
 
-1. **Require a clean tree** in every repo you will edit (if dirty, ask the user to commit or stash first, or stop).
+1. **Protect existing work:** Require a clean tracked tree in every repo you will edit (if tracked files have uncommitted edits, ask the user to commit or stash first, or stop). Leave unrelated untracked files and folders untouched.
 2. **Create a dedicated branch** (for example `setup/agent-kit`) so rollback stays isolated from the default branch.
 3. **Keep existing rules intact:**
    - If `AGENTS.md` or `CLAUDE.md` already exists, merge only the approved additions in a clearly labeled section or pointer. Never delete or weaken existing restrictions or approval rules.

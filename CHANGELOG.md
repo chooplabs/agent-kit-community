@@ -1,5 +1,14 @@
 # Changes
 
+## 0.4.2
+
+Clarifies 3-tier skill placement across projects and multi-repo HQs, and incorporates feedback from early real-world adoptions.
+
+- **Updated [03. Multi-repo HQ](modules/03-multi-repo-hq/README.md) and [examples/sample-hq/hq/AGENTS.md](examples/sample-hq/hq/AGENTS.md):** Added the 3-tier skill placement guide (project-local `.agents/skills/`, HQ-owned cross-project `<hq>/skills/` exposed once per machine, and upstream third-party plugins managed via each client's plugin manager) plus direct-checkout discovery notes for Gemini and cross-repo duplicate checks with `scripts/doctor.py`.
+- **Updated [README.md](README.md):** Explicitly states not to fork the repo (clone beside your project and copy selectively) and summarizes the one-lead-thread operating model.
+- **Updated [ADOPT_FOR_AGENTS.md](ADOPT_FOR_AGENTS.md):** Prompts agents during Step 1 to mine scattered operational rules from existing docs/code comments and real deployment or risk surfaces (auto-deploys, payments, migrations, outbound emails), and explicitly preserves unrelated untracked folders.
+- **Updated [04. Review lanes](modules/04-review-lanes/README.md):** Added a lightweight single-provider / solo shortcut (fresh clean-context session pinned to the final SHA) for teams not yet using multiple model providers.
+
 ## 0.4.1
 
 Adds a copyable, zero-dependency guidance health checker ([scripts/doctor.py](scripts/doctor.py)) that catches common rule drift in single repos and multi-repo HQs without modifying files or executing project code.

@@ -26,6 +26,13 @@ Silence means no. An agent message is never owner approval.
 - After an owner correction, failed check or pull request, use the `project-memory` skill to update the owning doc or test (skip one-offs and duplicates).
 - Run the manual lesson review checklist when guidance conflicts or a mistake repeats.
 
+## Skills
+
+- Put repo-specific skills in that repo's `.agents/skills/<name>/SKILL.md` (with `.claude/skills` linked for Claude Code).
+- Put cross-project Garden skills once in this HQ repo (`skills/<name>/SKILL.md`) and expose them once per machine to Claude Code and Codex — never copy them into individual product repos.
+- In Gemini, open shared Garden skills directly from the HQ checkout at `skills/<name>/SKILL.md`.
+- Install third-party plugins once per machine through your client's plugin manager; never copy them into a repo.
+
 ## Product repos
 
 - [Garden Site](../garden-site/AGENTS.md)

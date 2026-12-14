@@ -2,7 +2,7 @@
 
 A lightweight, provider-independent catalog of operating rules, multi-repo HQ patterns and reusable skills for AI coding agents (Claude Code, Codex, Gemini CLI, Cursor and similar tools).
 
-**No installer. No framework lock-in. Browse what is built and copy only what fits your setup.**
+**No installer. No framework lock-in. To adopt it, don't fork — clone it beside your project and copy only what fits.**
 
 [MIT license](LICENSE) · [Adopt guide for agents](ADOPT_FOR_AGENTS.md) · [Worked example](examples/sample-hq/README.md) · [Verification checks](verify/checks.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/chooplabs/agent-kit-community/releases)
 
@@ -20,7 +20,7 @@ Then open your project folder (or your workspace containing several projects) in
 
 ## What you can copy
 
-Each piece works on its own. Adopt one module in an existing repo, or combine all five into a personal HQ across multiple repositories.
+Each piece works on its own. Adopt one module in an existing repo, or combine all five into a personal HQ across multiple repositories. Everything assumes **one lead thread per task** (bringing in temporary subagents only when isolation or independent review helps — no permanent agent personas) and Git-first rules.
 
 | Piece | What it solves | Copy from |
 | --- | --- | --- |

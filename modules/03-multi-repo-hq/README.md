@@ -23,6 +23,20 @@ See [examples/sample-hq](../../examples/sample-hq/README.md) for a complete, tin
 3. **Multi-folder workspaces:** Where your editor or agent client supports multi-folder workspaces, add the active checkouts for one product together while keeping each repo's Git history separate. If a client opens only one folder at a time, record the sibling paths in `projects.md` and pass them explicitly in handoffs.
 4. **Moving a component later:** Follow the `Moving a component` checklist in [skills/project-handoff/SKILL.md](../../skills/project-handoff/SKILL.md) before retiring an old path.
 
+## Adding skills to projects vs. HQ
+
+Keep one source of truth for every skill so edits never drift across repos:
+
+| Skill scope | Where it lives | How agents find it |
+| --- | --- | --- |
+| **Project-only skill** | `<repo>/.agents/skills/<name>/SKILL.md` | Discovered natively by Codex and Gemini CLI; bridged for Claude Code via `.claude/skills` (see [01. Project map](../01-project-map/README.md#keeping-skills-discoverable-across-tools)). |
+| **Cross-project skill you own** | `<hq>/skills/<name>/SKILL.md` | Installed or linked **once per machine** for Claude Code and Codex (via a local plugin/marketplace or user-level skills directory) — never copied into each product repo. |
+| **Third-party skill or plugin** | Managed upstream (for example Compound Engineering or Playwright) | Installed **once per machine** through the client's plugin manager — never copied into `hq` or a project repo. |
+
+- **Sharing HQ skills across repos without duplicates:** When an agent works inside a product repo, it should load HQ skills from the machine-level link/plugin rather than keeping a second copy in that repo.
+- **Gemini and sandboxed clients:** If a client blocks user-level symlinks outside the current checkout, add one line to `hq/AGENTS.md` giving the direct HQ checkout path (for example: *In Gemini, open shared skills directly from the HQ checkout at `skills/<name>/SKILL.md`.*).
+- **Catch accidental duplicates:** Run `python3 -B scripts/doctor.py --repo <hq> --repo <project>` to flag duplicate skill names or bodies across repositories.
+
 ## Verify the setup
 
 Ask a fresh agent (with no prior chat) which repo owns a given workflow, how to test it, and what happens when a PR merges. Expect exact file citations from both `hq` and the owning repo.
