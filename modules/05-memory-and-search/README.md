@@ -25,13 +25,19 @@ Copy [skills/project-memory/SKILL.md](../../skills/project-memory/SKILL.md) and 
 - **Option B — Built-in optional local search:** Use [search/README.md](../../search/README.md) (`search/search.py`) for zero-key keyword search (or optional local ONNX + pgvector semantic search on Linux) over an explicit allowlist of committed Markdown files. It flags passages containing `superseded` and masks email addresses.
 - **Option C — External MCP memory (for example [GBrain](https://github.com/garrytan/gbrain)):** If you already use GBrain (or want a cross-client MCP server with `[[wikilink]]` graph traversal over local PGLite or Postgres), keep Agent Kit for operating rules/governance and let GBrain own memory retrieval. Record your GBrain setup in your project map and skip Option B.
 
-## Lightweight guidance health checks ("Doctor" pattern)
+## Lightweight guidance health checks (`scripts/doctor.py`)
 
-As a multi-repo setup grows, rules drift quietly: broken links, `CLAUDE.md` files that shadow `AGENTS.md`, or duplicated skills across repos. Add a small, **read-only, nonblocking** check script (run on PRs against `main`, and optionally weekly) that reports only **new** findings:
+As a multi-repo setup grows, rules drift quietly: broken links, `CLAUDE.md` or `GEMINI.md` files that shadow `AGENTS.md`, dangling skill symlinks or duplicated skills across repos. Copy [scripts/doctor.py](../../scripts/doctor.py) (Python 3.11+ standard library only, strictly read-only — never edits repos or runs project code):
 
-- Missing root `AGENTS.md` or a `CLAUDE.md` that omits `@AGENTS.md`.
-- Relative Markdown links in `AGENTS.md` or `SKILL.md` pointing to missing files.
-- Identical or colliding `SKILL.md` names across repositories without a declared single owner.
-- Conflicting rule lines (for example a repo doc claiming an old approval rule after the shared policy changed).
+```sh
+# Check one repo (committed HEAD)
+python3 -B scripts/doctor.py --repo .
 
-Keep the checker strictly read-only: report findings, never auto-edit repositories or message people automatically.
+# Nonblocking PR check (reports only NEW findings compared to origin/main)
+python3 -B scripts/doctor.py --repo . --base origin/main --advisory
+
+# Audit multiple repos in a personal HQ (also catches cross-repo duplicate skill names)
+python3 -B scripts/doctor.py --repo ~/code/hq --repo ~/code/garden-site --repo ~/code/garden-editorial
+```
+
+Use `--working-tree` to check uncommitted local edits before committing. Keep the checker read-only: report findings, never auto-edit repositories or message people automatically.

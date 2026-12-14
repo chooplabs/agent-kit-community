@@ -33,6 +33,8 @@ REQUIRED_FILES = (
     "examples/sample-hq/garden-editorial/AGENTS.md",
     "examples/sample-hq/garden-editorial/CLAUDE.md",
     "verify/checks.md",
+    "scripts/doctor.py",
+    "test_doctor.py",
     "search/README.md",
     "search/search.py",
 )

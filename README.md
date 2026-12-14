@@ -32,6 +32,7 @@ Each piece works on its own. Adopt one module in an existing repo, or combine al
 | **Handoff skill** | Transfer unfinished work, multi-repo changes and review state cleanly between agents | [skills/project-handoff](skills/project-handoff/SKILL.md) |
 | **Memory skill** | Route corrections to the right test, skill or doc and flag superseded rules | [skills/project-memory](skills/project-memory/SKILL.md) |
 | **Lesson review routine** | Manual checklist for pruning stale or conflicting guidance | [routines/review-lessons.md](routines/review-lessons.md) |
+| **Guidance doctor** | Copyable stdlib-only check for broken links, shadowed `CLAUDE.md`/`GEMINI.md` and duplicate skills | [scripts/doctor.py](scripts/doctor.py) |
 | **Sample HQ** | Tiny fictional 3-repo HQ (`hq` + `garden-site` + `garden-editorial`) showing how the pieces connect | [examples/sample-hq](examples/sample-hq/README.md) |
 | **Verification checks** | Fresh-session prompts proving old and new rules work without leaks | [verify/checks.md](verify/checks.md) |
 

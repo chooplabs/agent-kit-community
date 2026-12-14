@@ -24,6 +24,8 @@ REQUIRED_RELEASE_FILES = (
     "routines/review-lessons.md",
     "skills/project-handoff/SKILL.md",
     "skills/project-memory/SKILL.md",
+    "scripts/doctor.py",
+    "test_doctor.py",
     "test_kit.py",
     "test_search.py",
     "test_prepare_release.py",

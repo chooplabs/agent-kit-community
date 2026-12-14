@@ -1,5 +1,15 @@
 # Changes
 
+## 0.4.1
+
+Adds a copyable, zero-dependency guidance health checker ([scripts/doctor.py](scripts/doctor.py)) that catches common rule drift in single repos and multi-repo HQs without modifying files or executing project code.
+
+- **Added [scripts/doctor.py](scripts/doctor.py) and `test_doctor.py`:** Checks root `AGENTS.md`, `CLAUDE.md`/`.claude/CLAUDE.md`/`GEMINI.md` shadowing and bidirectional Option B bridges, broken relative Markdown links, dangling skill symlinks, skill frontmatter and cross-repo duplicate skill names. Supports `--base <ref>` for new-findings-only PR checks, `--working-tree` for local checks, and `--advisory` mode.
+- **Updated [README.md](README.md) and [05. Memory & search](modules/05-memory-and-search/README.md):** Added copy-paste CLI and CI usage examples.
+- **Fixed `scripts/prepare_release.py`:** Preserves leading dots in rewritten relative links (for example `.github/`).
+
+Existing v0.4.0 adopters can copy `scripts/doctor.py` directly into their repo or HQ with no changes to existing files.
+
 ## 0.4.0
 
 Agent Kit is now a **browse-and-copy blueprint and skills repository** instead of an installer-driven starter. Point your coding agent at `ADOPT_FOR_AGENTS.md`, let it inspect your existing setup first, and copy only the modules or skills that fill a real gap.
