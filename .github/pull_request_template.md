@@ -4,7 +4,7 @@ Link the issue if there is one. Include a small fictional example.
 
 ## What changed for users?
 
-Mention any effect on existing installs, customized files or manual upgrades.
+Mention any effect on adopted modules, skills, customized files or manual cherry-picks.
 
 ## How did you verify it?
 

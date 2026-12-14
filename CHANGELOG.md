@@ -1,5 +1,16 @@
 # Changes
 
+## 0.4.0
+
+Agent Kit is now a **browse-and-copy blueprint and skills repository** instead of an installer-driven starter. Point your coding agent at `ADOPT_FOR_AGENTS.md`, let it inspect your existing setup first, and copy only the modules or skills that fill a real gap.
+
+- **Breaking change — removed `scripts/install.py` and `templates/`:** Removed the installer script, `.agent-kit.json` manifest flow and `test_install.py` so nobody runs an installer by accident over an existing setup. Existing projects set up with v0.3.0 continue working as-is; keep or remove `.agent-kit.json` at your discretion and cherry-pick future updates from `modules/` and `skills/`.
+- **Added [ADOPT_FOR_AGENTS.md](ADOPT_FOR_AGENTS.md):** Step-by-step adopt-first playbook for Claude Code, Codex, Gemini CLI and Cursor (read-only inventory, minimal recommendation, branch-only edits, fresh-session verification).
+- **Added five independent `modules/`:** [01-project-map](modules/01-project-map/README.md) (including `CLAUDE.md` shadowing checks), [02-approval-gates](modules/02-approval-gates/README.md), [03-multi-repo-hq](modules/03-multi-repo-hq/README.md), [04-review-lanes](modules/04-review-lanes/README.md) and [05-memory-and-search](modules/05-memory-and-search/README.md) (including optional GBrain pairing and guidance health checks).
+- **Added [examples/sample-hq/](examples/sample-hq/README.md):** Small fictional 3-repo HQ (`hq` + `garden-site` + `garden-editorial`) showing how hub rules, a project registry and repo-specific overrides connect.
+- **Added [verify/checks.md](verify/checks.md) and `test_kit.py`:** Copy-paste fresh-session exercises (including brownfield non-regression) and automated link, frontmatter, leak and blueprint tests.
+- **Kept unchanged:** `skills/project-handoff/SKILL.md`, `skills/project-memory/SKILL.md`, `routines/review-lessons.md` and optional `search/`.
+
 ## 0.3.0
 
 Agent Kit provides project instructions, handoff and memory skills, a manual lesson review and optional local search. Use Python 3.11 or newer for the installer. No hosted service or provider account is required.

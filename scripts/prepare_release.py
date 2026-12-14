@@ -6,10 +6,28 @@ import re
 import subprocess
 import sys
 import tempfile
+from urllib.parse import quote
 import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
+DEFAULT_REPO = "chooplabs/agent-kit-community"
+REPO_RE = re.compile(r"^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$")
+LINK_RE = re.compile(r'\]\((<[^<>\n]+>|[^()\s]+)((?:\s+(?:"[^"]*"|\'[^\']*\'))?)\)')
+
+REQUIRED_RELEASE_FILES = (
+    "LICENSE",
+    "README.md",
+    "ADOPT_FOR_AGENTS.md",
+    "CHANGELOG.md",
+    "verify/checks.md",
+    "routines/review-lessons.md",
+    "skills/project-handoff/SKILL.md",
+    "skills/project-memory/SKILL.md",
+    "test_kit.py",
+    "test_search.py",
+    "test_prepare_release.py",
+)
 
 
 def release_notes(changelog):
@@ -24,36 +42,38 @@ def release_notes(changelog):
     raise ValueError("Give the latest changelog entry a version and release notes")
 
 
-def rehearse(kit, project):
-    """Run the shipped tests and installer outside the working checkout."""
-    def run(*args):
-        subprocess.run([sys.executable, "-B", *args], cwd=kit, check=True)
-
-    for name in ("LICENSE", "README.md", "test_install.py", "test_search.py"):
+def rehearse(kit):
+    """Verify the extracted release copy outside the working checkout."""
+    for name in REQUIRED_RELEASE_FILES:
         if not (kit / name).is_file() or not (kit / name).stat().st_size:
             raise ValueError(f"Missing release file: {name}")
-    run("-m", "unittest", "discover", "-v")
-    project.mkdir()
-    run("scripts/install.py", project)
-    if any(project.iterdir()):
-        raise ValueError("Preview changed the project")
-    run("scripts/install.py", project, "--apply")
-    for name in ("AGENTS.md", "CLAUDE.md", ".agent-kit.json", "routines/review-lessons.md",
-                 ".agents/skills/project-handoff/SKILL.md", ".agents/skills/project-memory/SKILL.md"):
-        if not (project / name).is_file():
-            raise ValueError(f"Installer omitted {name}")
-    local = project / "AGENTS.md"
-    local.write_text("Garden uses ISO dates.\n")
-    removed = project / "routines/review-lessons.md"
-    removed.unlink()
-    run("scripts/install.py", project, "--apply")
-    if local.read_text() != "Garden uses ISO dates.\n" or removed.exists():
-        raise ValueError("Upgrade did not preserve local changes")
+    if (kit / "scripts/install.py").exists():
+        raise ValueError("Unexpected installer script in release")
+    subprocess.run([sys.executable, "-B", "-m", "unittest", "discover", "-v"], cwd=kit, check=True)
 
 
-def prepare(revision, destination):
+def rewrite_links(notes, revision, repo=DEFAULT_REPO):
+    if not REPO_RE.fullmatch(repo):
+        raise ValueError("Use owner/name for the GitHub repository slug")
+
+    def replace(match):
+        raw, title = match.group(1), match.group(2)
+        dest = raw[1:-1] if raw.startswith("<") and raw.endswith(">") else raw
+        if dest.startswith(("http://", "https://", "mailto:", "#")):
+            return match.group(0)
+        path, sep, anchor = dest.partition("#")
+        encoded = quote(path.removeprefix("./"), safe="/-_.~")
+        suffix = f"#{quote(anchor, safe='-_.~')}" if sep else ""
+        return f"](https://github.com/{repo}/blob/{revision}/{encoded}{suffix}{title})"
+
+    return LINK_RE.sub(replace, notes)
+
+
+def prepare(revision, destination, repo=DEFAULT_REPO):
     if not re.fullmatch(r"[0-9a-f]{40}", revision):
         raise ValueError("Use the full reviewed commit ID")
+    if not REPO_RE.fullmatch(repo):
+        raise ValueError("Use owner/name for the GitHub repository slug")
     if destination.is_symlink():
         raise ValueError("Choose a new directory, not a symbolic link")
     destination = destination.resolve()
@@ -90,8 +110,8 @@ def prepare(revision, destination):
             tagged = subprocess.check_output([*git, "rev-parse", f"refs/tags/{tag}^{{commit}}"], text=True)
             if tagged.strip() != revision:
                 raise ValueError(f"{tag} already names a different commit")
-        notes = notes.replace("](README.md#", f"](https://github.com/chooplabs/agent-kit-community/blob/{revision}/README.md#")
-        rehearse(kit, stage / "garden")
+        notes = rewrite_links(notes, revision, repo=repo)
+        rehearse(kit)
         name = f"agent-kit-{tag}.zip"
         checksum = hashlib.sha256(archive.read_bytes()).hexdigest()
         archive.rename(output / name)
@@ -105,6 +125,7 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("revision")
     parser.add_argument("destination", type=Path)
+    parser.add_argument("--repo", default=DEFAULT_REPO)
     args = parser.parse_args()
-    prepare(args.revision, args.destination)
+    prepare(args.revision, args.destination, repo=args.repo)
     print(f"Prepared locally in {args.destination}. Nothing published.")

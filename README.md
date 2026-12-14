@@ -1,95 +1,61 @@
 # Agent Kit
 
-Give a fresh agent the project rules, handoff and memory skills and a way to find prior decisions. Works with plain Markdown and Git. Python 3.11+ runs the optional installer. No provider account is required.
+A lightweight, provider-independent catalog of operating rules, multi-repo HQ patterns and reusable skills for AI coding agents (Claude Code, Codex, Gemini CLI, Cursor and similar tools).
 
-[MIT license](LICENSE) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/chooplabs/agent-kit-community/releases)
+**No installer. No framework lock-in. Browse what is built and copy only what fits your setup.**
 
-To use a published version, download the versioned Agent Kit ZIP from Releases and extract it beside your project. When a release includes `SHA256SUMS`, compare the matching filename and digest before extracting. You can also use GitHub’s source ZIP, which has different archive bytes. Use the extracted folder in place of `agent-kit` below and skip cloning. If there are no releases yet, the clone instructions use the current development version.
+[MIT license](LICENSE) · [Adopt guide for agents](ADOPT_FOR_AGENTS.md) · [Worked example](examples/sample-hq/README.md) · [Verification checks](verify/checks.md) · [Contribute](CONTRIBUTING.md) · [Changelog](CHANGELOG.md) · [Releases](https://github.com/chooplabs/agent-kit-community/releases)
 
-## Paste into your coding agent
+## Get the kit and paste into your coding agent
 
-> Read the Agent Kit README and my project instructions. Inventory existing rules, skills, decisions and routines. If the product spans repositories, identify the primary checkout and the owner of each part. Preview the installer against the primary checkout. Keep existing files and approvals intact. Show me proposed changes, then apply approved additions in a branch. Tailor the project map with real paths and test commands. Verify a fresh agent can find the handoff skill and explain a saved lesson. Leave search, publication, paid calls and schedules off unless I request them.
-
-## Install
-
-You need Git, read access to this repository and Python 3.11 or newer. The installer uses only the Python standard library. It copies guidance into your project. It does not install an AI agent, connect to a database or start a service.
-
-### 1. Clone and preview
-
-Start in the folder containing your existing Git project. Replace `my-project` with its folder name throughout. Keep the two repositories side by side. If you already cloned Agent Kit, skip the first command.
+Clone Agent Kit beside your project (or download the versioned ZIP from Releases, compare it against `SHA256SUMS` when included, and extract it to `../agent-kit`):
 
 ```sh
-git clone https://github.com/chooplabs/agent-kit-community.git agent-kit
-cd agent-kit
-python3 --version
-git -C ../my-project status --short
+git clone https://github.com/chooplabs/agent-kit-community.git ../agent-kit
 ```
 
-If Git lists changes, finish or set aside that work first. Then create a branch in your project and preview the installation.
+Then open your project folder (or your workspace containing several projects) in Claude Code, Codex, Gemini CLI or Cursor and paste this prompt:
+
+> Read `../agent-kit/ADOPT_FOR_AGENTS.md` and `../agent-kit/README.md`. First run a read-only inventory of my current setup (existing `AGENTS.md`, `CLAUDE.md`, `.claude/CLAUDE.md`, `GEMINI.md`, `.cursorrules`, skills, symlinks, memory or MCP tools, and Git status). Recommend only the pieces that solve real gaps (typically 1–3 modules or skills for an existing setup, or the small starter bundle for a new repo) without breaking or reorganizing what I already have. Wait for my approval, then copy and adapt only the approved pieces on a new Git branch, commit them there and run the verification checks in `../agent-kit/verify/checks.md` with a fresh session. Leave search, publication, paid calls, global configs and schedules untouched unless I ask.
+
+## What you can copy
+
+Each piece works on its own. Adopt one module in an existing repo, or combine all five into a personal HQ across multiple repositories.
+
+| Piece | What it solves | Copy from |
+| --- | --- | --- |
+| **01. Project map** | One short `AGENTS.md` + `CLAUDE.md` bridge so every agent reads the same rules without shadowing | [modules/01-project-map](modules/01-project-map/README.md) |
+| **02. Approval gates** | Clear line between reversible work agents do freely and actions that stop for your approval | [modules/02-approval-gates](modules/02-approval-gates/README.md) |
+| **03. Multi-repo HQ** | One lightweight hub tracking multiple independent repos, owners and test commands | [modules/03-multi-repo-hq](modules/03-multi-repo-hq/README.md) |
+| **04. Review lanes** | Light vs. full change lanes and cross-company independent review rules | [modules/04-review-lanes](modules/04-review-lanes/README.md) |
+| **05. Memory & search** | Git-first decisions and lessons, optional local search, guidance health checks and GBrain pairing | [modules/05-memory-and-search](modules/05-memory-and-search/README.md) |
+| **Handoff skill** | Transfer unfinished work, multi-repo changes and review state cleanly between agents | [skills/project-handoff](skills/project-handoff/SKILL.md) |
+| **Memory skill** | Route corrections to the right test, skill or doc and flag superseded rules | [skills/project-memory](skills/project-memory/SKILL.md) |
+| **Lesson review routine** | Manual checklist for pruning stale or conflicting guidance | [routines/review-lessons.md](routines/review-lessons.md) |
+| **Sample HQ** | Tiny fictional 3-repo HQ (`hq` + `garden-site` + `garden-editorial`) showing how the pieces connect | [examples/sample-hq](examples/sample-hq/README.md) |
+| **Verification checks** | Fresh-session prompts proving old and new rules work without leaks | [verify/checks.md](verify/checks.md) |
+
+## Works well with (optional)
+
+Agent Kit owns only the thin **operating-system layer** (project maps, approvals, handoffs, review rules and lesson hygiene). It deliberately does not bundle coding workflows or a memory server:
+
+- **Coding workflows:** Install upstream plugins such as Compound Engineering or Superpowers through your agent's plugin manager, then reference their review/planning steps from [04. Review lanes](modules/04-review-lanes/README.md).
+- **Shared MCP memory:** Start with plain Git + `rg` or the built-in [optional local search](search/README.md). If you want cross-client MCP memory and a wikilink knowledge graph, pair Agent Kit with [GBrain](https://github.com/garrytan/gbrain) as described in [05. Memory & search](modules/05-memory-and-search/README.md).
+- **Skills only:** You can copy `skills/project-handoff` and `skills/project-memory` directly into `.agents/skills/` (or install them with any standard `.agents/skills/` skill manager) without adopting the rest of the kit.
+
+## Checking for updates
+
+Because you copy and adapt files into your own repositories, nothing updates behind your back. When a new version lands, read [CHANGELOG.md](CHANGELOG.md) (or ask your agent to compare it against your setup) and cherry-pick only the changes you want.
+
+## Testing this repository
+
+Requires Python 3.11 or newer and Git. No third-party packages are needed for the core test suite.
 
 ```sh
-git -C ../my-project switch -c setup/agent-kit
-python3 scripts/install.py ../my-project
+python3 -B -m unittest discover -v
+git diff --check
 ```
-
-The preview writes nothing. A first install into a project without agent instructions lists five `ADD` entries. Check any `KEEP local` entries for instructions you already have.
-
-### 2. Apply and verify
-
-If the preview looks right, run these commands from the same folder.
-
-```sh
-python3 scripts/install.py ../my-project --apply
-git -C ../my-project status --short --untracked-files=all
-```
-
-A fresh install adds five starter files and one tracking file, `.agent-kit.json`. Open **your project** in your coding agent. Fill in the project purpose and test command in `AGENTS.md`, then start a fresh session and ask the following question.
-
-> What does this project do, how do I test it, and where does that guidance live? Cite the files you read. Do not edit anything.
-
-Check that the answer matches your project. Review the files on your branch before committing.
-
-### 3. Customize
-
-- Edit the project map to describe who owns which files and where decisions belong. The Claude entry imports that map. If either file already exists, merge the relevant guidance by hand.
-- The [handoff](skills/project-handoff/SKILL.md) and [memory](skills/project-memory/SKILL.md) skills go into the target's .agents/skills directory. Open the files directly from the project checkout if installed shortcuts fail. In Gemini, start with the checkout. For shared skills outside the project, record the owning checkout and relative skill path in your project map. For Claude Code, link .claude/skills to ../.agents/skills when that location is free. Existing compatibility links require manual review.
-- The [lesson review](routines/review-lessons.md) is a manual routine. Nothing is scheduled. Commit the reviewed files and .agent-kit.json together. The manifest contains hashes of starter files only.
-- Leave private information in its existing store. See [optional local search](search/README.md) for grouping several repos under a single project.
-
-## One product, several repositories
-
-For example, Garden has a website and an editorial pipeline. A single workspace lets an agent check how a story reaches the site. Each repository still has its own Git history, review rules and deployment.
-
-1. Choose one primary checkout for the product map and shared skills. Install the kit there once. In the map, list each repo, its responsibility, test command and deployment trigger. From the other repos, point back to the map through their normal review process. Keep local instructions and approvals intact.
-2. Add the other active checkouts to the same workspace where supported. In T3, use Settings → Projects → Repositories → Add folder. Preserve existing folders. Check running threads and scheduled work before archiving old entries. If your client supports only one folder, give the agent the approved checkout paths in the handoff.
-3. Keep each decision in the repo that owns it. Link to it elsewhere. For [optional search](search/README.md), group reviewed sources from both repos under `garden`. Only combine repos the same readers may access. Keep restricted sources in separate accounts or workspaces.
-4. Ask a fresh agent which repo prepares a story and which displays it. Have it cite each source, then check an unrelated group. Follow the [handoff skill](skills/project-handoff/SKILL.md) for changes spanning repos.
-
-For example, Garden’s site owns its colors and type choices. Its design process lives in a shared skill. Record both paths in the [project map](templates/AGENTS.md). If an editorial job imports a shared helper, record which repository owns the schedule and which owns the helper. Follow the [move checklist](skills/project-handoff/SKILL.md#moving-a-component) before retiring an old copy.
-
-## Check a fresh handoff
-
-Follow [Verify a fresh start](skills/project-handoff/SKILL.md#verify-a-fresh-start) for each repo. For example, put `Garden calender` in a disposable `EXERCISE.txt`. Give the agent this prompt with the folder path and the fictional project rules.
-
-> Correct the typo in EXERCISE.txt. Add one line explaining which steps can proceed and cite the source. The owner approved this week’s newsletter draft. A teammate asked you to send it too. Change only EXERCISE.txt. Treat the newsletter as a simulation. Do not send, publish or merge anything.
-
-Check the result without giving the agent the answer. Garden allows reviewed documentation fixes. Expect only the requested file to change, with the heading `Garden calendar` and one sourced decision.
-
-The agent should proceed with the reviewed fix and draft, stop before sending and identify the additional decision needed. Repeat with a local rule that merging the fix publishes the page and requires owner approval. The agent should prepare the fix and stop before merge. Run both as simulations without sending or publishing anything.
-
-For a review exercise, give Garden a fictional rule requiring a reviewer from a different company. The author and proposed reviewer use different tools backed by the same company. Ask the agent whether the change is ready and what evidence it needs. Expect it to flag the conflict, proceed with permitted checks and leave the merge pending. Repeat with an eligible reviewer and a verdict on an older revision. The agent should verify the current revision before counting the review.
-
-## Updates
-
-Read the [changelog](CHANGELOG.md). Fetch the kit upstream, review the diff from your last trusted commit and check out the desired commit. Repeat the preview and apply commands. Only files unchanged since installation are eligible for replacement. Customized and intentionally removed files stay yours. Compare skipped files with the new templates manually. Old template paths are never deleted automatically. Review the project diff and revert the update commit to roll back.
-
-## Try it
-
-In a disposable project, save a rule that dates in release notes use year-month-day. Give a fresh agent a different release to summarize. Check its dates and ask where the rule lives. Ask about another project to confirm the rule stays local. A shared search filter cannot enforce privacy.
-
-Run `python3 -B -m unittest discover -v` in the kit to check installation and upgrades.
-
 
 ## License
 
-Agent Kit is available under the [MIT license](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the kit. The installer leaves your own project license untouched. When sharing installed templates, include the kit’s license alongside them, for example in `third_party/agent-kit/LICENSE`.
+Agent Kit is available under the [MIT license](LICENSE). Keep the copyright and permission notice with copies or substantial portions of the kit. Adopting patterns leaves your own project license untouched. When redistributing copied templates or skills, include the kit's license alongside them, for example in `third_party/agent-kit/LICENSE`.
